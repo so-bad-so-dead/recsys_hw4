@@ -1,0 +1,15 @@
+{
+  "id": "<your-kaggle-username>/hse26-recsys-full-pipeline",
+  "title": "HSE 26 RecSys Full Pipeline",
+  "code_file": "notebooks/kaggle_full_pipeline.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [
+    "hse-26-rec-sys-course-competition"
+  ],
+  "kernel_sources": []
+}

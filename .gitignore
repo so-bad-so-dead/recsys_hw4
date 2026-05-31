@@ -1,0 +1,21 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local Kaggle data and generated submissions. Data is mounted by Kaggle/Colab.
+train.pq
+items.pq
+test_users.csv
+sample_submission.csv
+hse-26-rec-sys-course-competition.zip
+test.ipynb
+
+artifacts/*
+!artifacts/.gitkeep
+submission*.csv
+*.log
+
+# Local Kaggle API/kernel metadata with personal account ids.
+kernel-metadata.json

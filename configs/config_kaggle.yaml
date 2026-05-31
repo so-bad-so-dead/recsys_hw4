@@ -1,0 +1,85 @@
+seed: 42
+
+paths:
+  train: /kaggle/input/competitions/hse-26-rec-sys-course-competition/train.pq
+  items: /kaggle/input/competitions/hse-26-rec-sys-course-competition/items.pq
+  test_users: /kaggle/input/competitions/hse-26-rec-sys-course-competition/test_users.csv
+  sample_submission: /kaggle/input/competitions/hse-26-rec-sys-course-competition/sample_submission.csv
+  artifacts_dir: /kaggle/working/artifacts
+  submission: /kaggle/working/submission.csv
+
+validation:
+  valid_frac: 0.12
+  ranker_target_frac: 0.10
+  max_train_users: 2000
+  max_eval_users: 1000
+  gain: binary
+  k: 20
+
+candidates:
+  # Kaggle-safe defaults: full ranker pipeline, but conservative memory use.
+  inference_user_chunk_size: 900
+  filter_seen: true
+  per_user_limit: 160
+  popular_top_k: 40
+  recent_top_k: 40
+  purchased_top_k: 30
+  rated_top_k: 30
+  content_top_entities_per_user: 4
+  content_top_items_per_entity: 12
+  item2item_last_items: 12
+  item2item_top_k: 18
+  item2item_max_users: 15000
+  user_impression_top_k: 0
+  # Set to true in the Kaggle notebook only if implicit is installed/installation is allowed.
+  als_enabled: false
+  als_top_k: 100
+
+features:
+  popularity_half_life_days: 30
+  use_user_entity_features: false
+  use_pair_history_features: false
+  use_impression_features: false
+  use_content_overlap_features: false
+  source_weights:
+    popular_global: 0.35
+    popular_recent: 0.45
+    popular_purchased: 0.50
+    popular_rated: 0.35
+    content_category_tags: 1.10
+    content_author_ids: 1.00
+    content_series_id: 1.20
+    item2item: 1.60
+    user_impression: 0.45
+    als: 1.80
+
+negative_sampling:
+  max_negatives_per_user: 40
+
+als:
+  factors: 96
+  regularization: 0.05
+  iterations: 20
+  alpha: 20.0
+
+ranker:
+  model_type: lightgbm
+  num_boost_round: 450
+  early_stopping_rounds: 50
+  params:
+    objective: lambdarank
+    metric: ndcg
+    ndcg_eval_at: [20]
+    learning_rate: 0.04
+    num_leaves: 64
+    min_data_in_leaf: 80
+    feature_fraction: 0.85
+    bagging_fraction: 0.85
+    bagging_freq: 1
+    lambda_l2: 5.0
+    verbosity: -1
+
+submission:
+  top_k: 20
+  blend_ranker_weight: 0.82
+  blend_source_weight: 0.18

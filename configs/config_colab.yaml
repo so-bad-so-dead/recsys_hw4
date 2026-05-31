@@ -1,0 +1,78 @@
+seed: 42
+
+paths:
+  train: train.pq
+  items: items.pq
+  test_users: test_users.csv
+  sample_submission: sample_submission.csv
+  artifacts_dir: artifacts
+  submission: submission.csv
+
+validation:
+  valid_frac: 0.12
+  ranker_target_frac: 0.10
+  gain: binary
+  k: 20
+
+candidates:
+  # Smaller chunks are much safer in Colab RAM during feature-rich inference.
+  inference_user_chunk_size: 4000
+  filter_seen: true
+  per_user_limit: 500
+  popular_top_k: 120
+  recent_top_k: 120
+  purchased_top_k: 80
+  rated_top_k: 80
+  content_top_entities_per_user: 6
+  content_top_items_per_entity: 35
+  item2item_last_items: 20
+  item2item_top_k: 50
+  item2item_max_users: 180000
+  user_impression_top_k: 60
+  als_enabled: true
+  als_top_k: 100
+
+features:
+  popularity_half_life_days: 30
+  source_weights:
+    popular_global: 0.35
+    popular_recent: 0.45
+    popular_purchased: 0.50
+    popular_rated: 0.35
+    content_category_tags: 1.10
+    content_author_ids: 1.00
+    content_series_id: 1.20
+    item2item: 1.60
+    user_impression: 0.45
+    als: 1.80
+
+negative_sampling:
+  max_negatives_per_user: 120
+
+als:
+  factors: 96
+  regularization: 0.05
+  iterations: 20
+  alpha: 20.0
+
+ranker:
+  model_type: lightgbm
+  num_boost_round: 1200
+  early_stopping_rounds: 80
+  params:
+    objective: lambdarank
+    metric: ndcg
+    ndcg_eval_at: [20]
+    learning_rate: 0.04
+    num_leaves: 96
+    min_data_in_leaf: 80
+    feature_fraction: 0.85
+    bagging_fraction: 0.85
+    bagging_freq: 1
+    lambda_l2: 5.0
+    verbosity: -1
+
+submission:
+  top_k: 20
+  blend_ranker_weight: 0.82
+  blend_source_weight: 0.18
